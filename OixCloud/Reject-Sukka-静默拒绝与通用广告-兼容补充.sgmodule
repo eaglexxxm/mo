@@ -1,6 +1,7 @@
 #!name=Reject-Sukka · 静默拒绝与通用广告兼容补充
 #!desc=保留提前匹配、静默拒绝、URL 拒绝和不同本地响应。
 #!category=Ad Block by ai
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png
 #!author=用户提供清单与原规则作者，本地去重整理
 #!date=2026-12-05
 # 源模块 Request-Storm-Drop 与 Adblock-General-Lite-Residual。
