@@ -1,0 +1,63 @@
+#!name=Reject-Sukka · 静默拒绝与通用广告兼容补充
+#!desc=保留提前匹配、静默拒绝、URL 拒绝和不同本地响应。
+#!category=Ad Block by ai
+#!author=用户提供清单与原规则作者，本地去重整理
+#!date=2026-12-05
+# 源模块 Request-Storm-Drop 与 Adblock-General-Lite-Residual。
+# 可莉 Block_HTTPDNS、BlockAdvertisers、Remove_ads_by_keli 沿用原有优先级。
+# 七个原 IP 网段按相同动作和参数合并后覆盖地址集合相同。
+# Surge 兼容参数的设备行为以实际导入预览和命中为准。
+
+[Rule]
+DOMAIN,dataflow.biliapi.com,REJECT-DROP,pre-matching
+DOMAIN,stun.chat.bilibili.com,REJECT-DROP,pre-matching
+DOMAIN,notes-analytics-events.apple.com,REJECT-DROP,pre-matching
+DOMAIN,collector.github.com,REJECT-DROP,pre-matching
+DOMAIN,analytics-api.smzdm.com,REJECT-DROP,pre-matching
+DOMAIN,t2.xiaohongshu.com,REJECT-DROP,pre-matching
+DOMAIN,apm-native.xiaohongshu.com,REJECT-DROP,pre-matching
+DOMAIN,sessions.bugsnag.com,REJECT-DROP,pre-matching
+DOMAIN,spider-tracker.xiaohongshu.com,REJECT-DROP,pre-matching
+DOMAIN,mon.zijieapi.com,REJECT-DROP,pre-matching
+DOMAIN,log.snssdk.com,REJECT-DROP,pre-matching
+DOMAIN,log.mmstat.com,REJECT-DROP,pre-matching
+DOMAIN,loggw.alipay.com,REJECT-DROP,pre-matching
+DOMAIN,loggw.alipay.com.cn,REJECT-DROP,pre-matching
+DOMAIN,gm.mmstat.com,REJECT-DROP,pre-matching
+DOMAIN,wgo.mmstat.com,REJECT-DROP,pre-matching
+DOMAIN,ztjy.cn-hangzhou.log.aliyuncs.com,REJECT-DROP,pre-matching
+DOMAIN,tracking.miui.com,REJECT-DROP,pre-matching
+DOMAIN,snowflake.qq.com,REJECT-DROP,pre-matching
+DOMAIN,s-gm.mmstat.com,REJECT-DROP,pre-matching
+DOMAIN,mum.alibabachengdun.com,REJECT-DROP,pre-matching
+DOMAIN,metrics.icloud.com,REJECT-DROP,pre-matching
+DOMAIN,mcs.zijieapi.com,REJECT-DROP,pre-matching
+DOMAIN,mcs.volceapplog.com,REJECT-DROP,pre-matching
+DOMAIN,apm-fe.xiaohongshu.com,REJECT-DROP,pre-matching
+DOMAIN,apm-rum.inf.miui.com,REJECT-DROP,pre-matching
+DOMAIN,supportmetrics.apple.com,REJECT-DROP,pre-matching
+DOMAIN,sdk.open.talk.gepush.com,REJECT-DROP,pre-matching
+IP-CIDR,81.69.130.0/24,REJECT-DROP,pre-matching,no-resolve
+IP-CIDR,101.35.204.0/24,REJECT-DROP,pre-matching,no-resolve
+IP-CIDR,101.35.212.0/24,REJECT-DROP,pre-matching,no-resolve
+IP-CIDR,101.36.166.0/24,REJECT-DROP,pre-matching,no-resolve
+IP-CIDR,114.110.96.0/23,REJECT-DROP,pre-matching,no-resolve
+IP-CIDR,121.5.84.0/24,REJECT-DROP,pre-matching,no-resolve
+DOMAIN-KEYWORD,-ad.sm.cn,REJECT,extended-matching,pre-matching
+
+[URL Rewrite]
+^https?://(?:[A-Za-z0-9-]+\.)+pstatp\.com/(?:(obj|img)/(ad-app-package|ad)/.+|(obj|img)/web\.business\.image/.+|obj/ad-pattern/renderer|obj/mosaic-legacy/.+\?from\=ad|bytecom/resource/track_log/src/.+) _ reject
+^http://(?:[A-Za-z0-9-]+\.)+byteimg\.com/(?:ad-app-package|web\.business\.image) _ reject
+
+[Map Local]
+^https?:\/\/(?:imgx\.jampp\.com\/imgsrv\/tn|mtteve\.beacon\.qq\.com\/analytics|qzonestyle\.gtimg\.cn\/qzone\/biz\/gdt\/mob\/sdk\/ios\/v2\/) data-type=tiny-gif status-code=200
+^http:\/\/cdn\.cmgadx\.com\/sdk\/pool\/m8uTS50pt3DC0Xd6\.json data-type=text data=" " status-code=200
+^http:\/\/cdn\.cmgadx\.com\/sdk\/pool\/m8uTS50pt3DC0Xd6\.json data-type=text data="" status-code=200
+^http:\/\/qadx\.qinlinad\.com\/ad\/ data-type=text data="" status-code=200
+^http:\/\/cdn\.cmgadx\.com\/sdk\/pool\/\w+\.json data-type=text data="" status-code=200
+^https?:\/\/(?:qzonestyle\.gtimg\.cn\/qzone\/biz\/gdt\/mob\/sdk\/ios\/v2\/|mtteve\.beacon\.qq\.com\/analytics|imgx\.jampp\.com\/imgsrv\/tn) data-type=base64 data="R0lGODlhAQABAIAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" status-code=200 header="Content-Type:image/gif"
+^http:\/\/qadx\.qinlinad\.com\/ad\/ data-type=text data="  " status-code=200
+^http:\/\/cdn\.cmgadx\.com\/sdk\/pool\/\w+\.json data-type=text data="  " status-code=200
+
+[MITM]
+hostname = %APPEND% *.pstatp.com, imgx.jampp.com, mtteve.beacon.qq.com, qzonestyle.gtimg.cn
