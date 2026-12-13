@@ -1,0 +1,22 @@
+#!name=山姆购物车推荐 · oixFlow 修复补丁
+#!desc=按截图修复山姆请求头改写及购物车推荐过滤，并仅拒绝山姆 API 的 443 端口 QUIC。
+#!category=Ad Block by ai
+#!openUrl=https://apps.apple.com/cn/app/id818237113
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/54/12/f4/5412f467-ddcd-b06b-be7d-6a12647308ed/AppIcon-1x_U007emarketing-0-5-0-85-220-0.png/100x100bb.jpg
+#!date=2026-12-13
+
+[Rule]
+AND,((DOMAIN,api-sams.walmartmobile.cn),(DEST-PORT,443),(PROTOCOL,QUIC)),REJECT
+
+[Header Rewrite]
+^https?:\/\/api-sams\.walmartmobile\.cn\/ header-replace Accept-Encoding gzip
+^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del available-dictionary
+^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del Available-Dictionary
+^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del x-zstd
+^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del X-Zstd
+
+[Map Local]
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% api-sams.walmartmobile.cn
