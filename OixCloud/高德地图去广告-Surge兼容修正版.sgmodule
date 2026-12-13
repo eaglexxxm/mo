@@ -1,18 +1,19 @@
-#!name=高德地图 · amap-2 增强版
-#!desc=本地处理高德广告、热词和左上角 GIF。新增可选墨鱼首页、我的和消息入口精简。
-#!author=mulanshan, ddgksf2013（本地适配）
+#!name=高德地图 · amap-2 与 v4 增补版
+#!desc=在 amap-2 增强版上补充 Hey 高德 v4 的实时开屏、搜索和路线推广及首页、打车和我的页清理。
+#!author=mulanshan, ddgksf2013, Hey-sayiwanna（本地适配）
 #!category=Ad Block by ai
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Amap.png
 #!tag=高德地图
 #!openUrl=https://apps.apple.com/app/id461703208
 #!arguments=清理明确广告:true,精简周边与出行推广:false,高德HTTPDNS策略:REJECT,墨鱼深度精简:false
-#!arguments-desc=- 清理明确广告：[true, false]，默认 true；清理开屏广告、消息盒子营销通知、首页广告卡与搜索热词推广\n- 精简周边与出行推广：[true, false]，默认 false；开启后额外精简首页 pull3/活动运营卡与足迹推广横幅(afootprint)\n- 高德HTTPDNS策略：[REJECT, DIRECT]，默认 REJECT；仅在 User-Agent 为 AMap* 时阻断 amdc.m.taobao.com 直连 IP 调度，完全不影响淘宝/支付宝\n- 墨鱼深度精简：[true, false]，默认 false；开启后按附件白名单精简首页与我的，并清空指定消息入口，可能隐藏非广告卡片和通知\n\n地图瓦片、定位、导航、路线规划、天气/通勤/常去地点、打车订单、账号和素材资源不拦截。
+#!arguments-desc=- 清理明确广告：[true, false]，默认 true；清理开屏广告、消息盒子营销通知、首页广告卡、地图推荐气泡、顶部广告横幅与搜索热词推广\n- 精简周边与出行推广：[true, false]，默认 false；开启后额外精简首页 pull3/活动运营卡与足迹推广横幅(afootprint)及打车页券包、横幅和推荐卡\n- 高德HTTPDNS策略：[REJECT, DIRECT]，默认 REJECT；仅在 User-Agent 为 AMap* 时阻断 amdc.m.taobao.com 直连 IP 调度，完全不影响淘宝/支付宝\n- 墨鱼深度精简：[true, false]，默认 false；开启后按附件白名单精简首页与我的，清空指定消息入口，并清除新接口中四类已知任务、活动和动态卡片，可能隐藏非广告卡片和通知\n\n地图瓦片、定位、导航、路线规划、天气/通勤/常去地点、打车订单、账号和素材资源不拦截。
 #!system=ios
 #!requirement=CORE_VERSION>=20 && SYSTEM = 'iOS'
-#!date=2026-12-09
+#!date=2026-12-13
 
 # 增补来源 ddgksf2013/amap V1.0.34
 # https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amap.js
+# Hey 高德 v4 增补来源 https://github.com/Hey-sayiwanna/Surge-Modules/blob/4bde752e00142a5386d2505251812b41c8631924/Amap/AmapPure.v4.js
 
 [Rule]
 # adashx 是高德/友盟统计域，真实抓包里可能以 TCP 形态出现，Map Local 不一定能接住。
@@ -29,6 +30,14 @@ http-response-jq ^https?:\/\/(?:m5|m5-zb|m5-x|m6)\.amap\.com\/+ws\/shield\/dsp\/
 http-response-jq ^https?:\/\/(?:m5|m5-zb|m5-x|m6)\.amap\.com\/+ws\/shield\/search\/new_hotword(?:\?.*)?$ 'def hotword: if (.data | type) == "object" then .data |= with_entries( if .key == "header_hotword" and (.value | type) == "array" then .value = [] elif (.key | ascii_downcase | test("ad|ads|ai_|ainative|alimama|banner|his_input_tip|hot_tip|recommend")) then .value = {status: 1, version: "", value: ""} else . end ) else . end; select(type == "object" and ("{{{清理明确广告}}}" != "false")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | hotword | select(. != $original)'
 http-response-jq ^https?:\/\/(?:m5|m5-zb|m5-x|m6)\.amap\.com\/+ws\/shield\/frogserver\/afootprint(?:\?.*)?$ 'def footprint: if (.data | type) == "array" then .data = [] elif (.data | type) == "object" then .data = {} else . end; select(type == "object" and ("{{{精简周边与出行推广}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | footprint | select(. != $original)'
 
+# Hey 高德 v4 首页、打车页和我的页增补
+http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs(?:\?.*)?$ 'select(type == "object" and ("{{{清理明确广告}}}" != "false")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.mapBizList | type) == "array" then .mapBizList |= map(select(if type != "object" then true else (.dataKey != "FootPrintNewCityDialog" and .dataKey != "PoiRecommendVirtualCard" and .dataKey != "PersonalRecommendVirtualCard") end)) else . end) else . end | select(. != $original)'
+http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/faas\/amap-navigation\/main-page-assets(?:\?.*)?$ 'select(type == "object" and ("{{{清理明确广告}}}" != "false")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.pull3 | type) == "object" and (.pull3.msgs | type) == "array" then .pull3.msgs |= map(select(if type != "object" then true else ((.id // "" | tostring | contains(":LBA:")) or (.is_ad | tostring == "1")) | not end)) else . end) else . end | select(. != $original)'
+http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/promotion-web\/resource\/home(?:\?.*)?$ 'def keep_vip($key): if (.[$key] | type) == "array" then .[$key] |= map(select(. == "vip")) else . end; select(type == "object" and ("{{{精简周边与出行推广}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.banner | type) == "object" and (.banner.data | type) == "object" then .banner.data |= (if (.banner | type) == "array" then .banner |= map(select(type == "object" and .banner_type == "vip")) else . end | if (.config | type) == "object" then .config |= (keep_vip("first") | keep_vip("second") | keep_vip("third")) else . end) else . end) else . end | select(. != $original)'
+http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/promotion-web\/resource(?:\?.*)?$ 'def clear_popups: if (.popup_list | type) == "array" then .popup_list = [] else . end; select(type == "object" and ("{{{精简周边与出行推广}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.popup | type) == "object" then .popup |= (clear_popups | if (.dataList | type) == "array" then .dataList |= map(if type == "object" and (.protocol | type) == "object" then .protocol |= clear_popups else . end) else . end) else . end) else . end | select(. != $original)'
+http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/boss\/car\/order\/content_info(?:\?.*)?$ 'def clear_list($key): if (.[$key] | type) == "object" and (.[$key].dataList | type) == "array" then .[$key].dataList = [] else . end; select(type == "object" and ("{{{精简周边与出行推广}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= ((if (.lubanData | type) == "object" then .lubanData |= (with_entries(if .key == "skin" or .key == "beforeOrderPopup" or .key == "benefitsCard" then .value = null else . end) | clear_list("popup") | clear_list("banner")) else . end) | if (.matrixData | type) == "object" then .matrixData |= clear_list("c3DiversionCard") else . end) else . end | select(. != $original)'
+http-response-jq ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3(?:\?.*)?$ 'def known_task($key): if ($key | type) != "string" then false else ($key | test("^(MineMemberRecommendTaskCard|UserCircleCard|PopularActivitiesCard|ContentCenterFeedCard)")) end; select(type == "object" and ("{{{墨鱼深度精简}}}" == "true")) | select(.error == null or .error == false or .error == 0 or .error == "") | select(.success != false) | select(any(.. | numbers; abs > 9007199254740991) | not) | . as $original | if (.data | type) == "object" then .data |= (if (.cardList | type) == "array" then .cardList |= map(select(if type != "object" then true else (known_task(.dataType) or known_task(.dataKey)) | not end)) else . end) else . end | select(. != $original)'
+
 [Map Local]
 # 明显广告/归因接口，返回空对象或空响应即可；避免对天气、导航、搜索主业务做整接口拦截。
 ^https?:\/\/(?:m5|m5-zb|m5-x|m6)\.amap\.com\/+ws\/asa\/ads_attribution(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -40,5 +49,11 @@ http-response-jq ^https?:\/\/(?:m5|m5-zb|m5-x|m6)\.amap\.com\/+ws\/shield\/frogs
 ^https?:\/\/awaken\.amap\.com\/+ws\/h5_log(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/(?:m5|m5-zb|m5-x|m6)\.amap\.com\/+ws\/shield\/(?:alc\/collect|amapstream\/upload)(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# Hey 高德 v4 的实时开屏、订单详情、搜索和导航路线页推广接口
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m5\.amap\.com\/ws\/(?:info_bff\/rankingCard|shield\/search_business\/process\/marketingOperationStructured|shield\/search_poi\/tips_adv|aos\/activity\/bus\/sign\/task)(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m5-zb\.amap\.com\/ws\/boss\/transportation\/diversion\/resource\/(?:driving|bus_only_refresh)(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/nav_start(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
 [MITM]
-hostname = %APPEND% m5.amap.com, m5-zb.amap.com, m5-x.amap.com, m6.amap.com, awaken.amap.com
+hostname = %APPEND% m5.amap.com, m5-zb.amap.com, m5-x.amap.com, m6.amap.com, awaken.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com
