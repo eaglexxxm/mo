@@ -1,69 +1,63 @@
 # NAME: Proxy-General
 # GENERATED-FOR: Anywhere Routing Rule Set / OixCloud
-# UPDATED: 2026-12-12
-# EDITION: Classified merge - direct and Apple exclusions
-# RULES: 5608
-# DOMAIN-SUFFIX: 5590
-# DOMAIN-KEYWORD: 3
+# UPDATED: 2026-12-14
+# EDITION: Classified supplemental proxy - direct and independent service exclusions
+# RULES: 5657
+# DOMAIN-SUFFIX: 5640
+# DOMAIN-KEYWORD: 2
 # IPV4-CIDR: 15
-# PREVIOUS-RULES: 5642
-# BASELINE: original Proxy-General (5132), Custom-Proxy (67), HentaiPark (209; 52 duplicates in previous merge).
-# SOURCE: Instagram (4 input; 0 already present; 4 added)
-# SOURCE: X / Twitter (12 input; 3 already present; 9 added)
-# SOURCE: YouTube Music (1 input; 0 already present; 1 added)
-# SOURCE: Reddit (8 input; 2 already present; 6 added)
-# SOURCE: Dropbox (60 input; 0 already present; 60 added)
-# SOURCE: Amazon / Media (206 input; 0 already present; 206 added)
-# CLASSIFICATION: Source membership first; known platform suffixes and clear naming signals second.
-# Uncertain names remain in the Custom or General unclassified section; classifications are organizational comments only.
-# Existing rule types and original icon payloads retained; only listed exclusions removed.
-# Prior DOMAIN-to-suffix conversions retained. Parent-covered explicit rules retained.
-# Amazon source contains shared AWS/CDN, mainland-related domains and IPv4 ranges; these may broaden proxy coverage.
-# YouTubeMusic source excludes four unsupported USER-AGENT rules; no reconstruction attempted.
-# Select Current Proxy or intended policy group after import; routing intentionally omitted.
-# EXCLUDED-DIRECT: 31
-# EXCLUDED-APPLE: 3
-# EXCLUSION-SOURCES: Direct, ChinaDomain, CN_Additional, ChinaIP, Lan, CN_Accelerated, GeoIP_CN, Geosite_CN.
-# Exclusion uses whole domain suffix coverage and IP network containment; no IP overlaps found.
-# Apple-owned domains removed; unrelated Apple Daily / PowerApple names retained.
-# Put direct and Apple routing rule sets before proxy/fallback as appropriate.
-# RULESET-SHA256: 1877514d508c2e523496e7af2254e2faaea639467ecc1b281e6b42ca8ec6d68b
+# IPV6-CIDR: 0
+# PREVIOUS-RULES: 5608
+# ADDED: 84
+# REMOVED: 35
+# EXCLUDED-CANDIDATES: 0
+# BASELINE: classified 2026-12-12 direct/Apple-filtered Proxy-General; previous source membership retained.
+# SOURCES: approved Surge review candidates (handwritten, Dropbox, GitHub, Docker, Discord, Disney, HBOHK, Bahamut).
+# DIRECT EXCLUSIONS: Direct, ChinaDomain, CN_Additional, ChinaIP, Lan, CN_Accelerated, GeoIP_CN, Geosite_CN.
+# CUSTOM EXCLUSIONS: Apple Intelligence, Google AI, Meta / Muse AI, AI Collection, PayPal, Facebook.
+# BUILTIN EXCLUSIONS: service attribution (X/Twitter, Telegram, Netflix, YouTube, Google); full client database unavailable.
+# Full domain/keyword/CIDR coverage excluded, including shared domains. Partial overlaps preserved.
+# Apple-owned exclusions from previous edition preserved. Independent sets must remain enabled.
+# Original icon payloads and rule types retained; classification is comment-only; routing omitted.
+# Previously converted exact DOMAIN rules remain suffix rules; no new exact-to-suffix changes beyond approved candidates.
+# RULESET-SHA256: 4db3e6134739cae413e0646830ea2bcd7c67682512d691281e77710eb3560221
+# SHA256 scope: ordered numeric rule lines, UTF-8 LF, final LF.
 # SECTIONS: 48
 # SECTION INDEX:
 # 01 - Instagram (4)
-# 02 - X / Twitter (13)
-# 03 - Reddit (8)
-# 04 - Discord (20)
-# 05 - Telegram (4)
-# 06 - Meta / Facebook (1)
-# 07 - Pixiv / Creator Communities (7)
-# 08 - Social / Forums / Communities (22)
-# 09 - YouTube Music (1)
-# 10 - Netflix (7)
-# 11 - Twitch / Live Streaming (6)
-# 12 - Music / Audio (6)
-# 13 - Video / Film / Streaming (14)
-# 14 - IMDb (5)
-# 15 - Imgur (2)
-# 16 - TMDB (2)
-# 17 - Amazon Prime Video (16)
-# 18 - Amazon / Retail and Services (102)
-# 19 - Amazon / Kindle (19)
-# 20 - Amazon / AWS (31)
-# 21 - Amazon / AWS - IPv4 (15)
-# 22 - Dropbox (60)
-# 23 - Google / Search and Account (5)
-# 24 - Search / Portals / Short Links (15)
-# 25 - AI / Machine Learning (1)
-# 26 - GitHub (23)
-# 27 - Developer / Software / Rule Tools (13)
+# 02 - Reddit (8)
+# 03 - Discord (21)
+# 04 - VK / Social (2)
+# 05 - Pixiv / Creator Communities (7)
+# 06 - Social / Forums / Communities (22)
+# 07 - Twitch / Live Streaming (6)
+# 08 - Music / Audio (6)
+# 09 - Video / Film / Streaming (14)
+# 10 - Disney (17)
+# 11 - HBOHK (22)
+# 12 - Bahamut (2)
+# 13 - IMDb (5)
+# 14 - Imgur (2)
+# 15 - TMDB (2)
+# 16 - Amazon Prime Video (16)
+# 17 - Amazon / Retail and Services (102)
+# 18 - Amazon / Kindle (19)
+# 19 - Amazon / AWS (30)
+# 20 - Amazon / AWS - IPv4 (15)
+# 21 - Dropbox (69)
+# 22 - File Sharing / Download (2)
+# 23 - Search / Portals / Short Links (15)
+# 24 - AI / Machine Learning (2)
+# 25 - GitHub (32)
+# 26 - Docker (2)
+# 27 - Developer / Software / Rule Tools (15)
 # 28 - Cloud / CDN / Infrastructure (47)
 # 29 - Security / VPN / Proxy / DNS (146)
-# 30 - Books / Comics / Reference (12)
+# 30 - Books / Comics / Reference (16)
 # 31 - News / Media / Publishing (112)
 # 32 - Shopping / Payments / Finance (19)
 # 33 - Education / Government / Organizations (29)
-# 34 - Other Applications (4)
+# 34 - Other Applications (5)
 # 35 - HentaiPark - Character and Audio (11)
 # 36 - HentaiPark - Gallery and Articles (14)
 # 37 - HentaiPark - Comics and Images (21)
@@ -74,10 +68,10 @@
 # 42 - HentaiPark - Games and Catalogs (18)
 # 43 - HentaiPark - API and Dedicated Hosts (20)
 # 44 - HentaiPark - Shared Sign-in and Search (1)
-# 45 - Adult / Related Services (1349)
+# 45 - Adult / Related Services (1350)
 # 46 - Original Module - Other (11)
-# 47 - Custom - Unclassified (34)
-# 48 - General - Unclassified (3256)
+# 47 - Custom - Unclassified (41)
+# 48 - General - Unclassified (3255)
 
 name = Proxy-General
 icon-light = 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
@@ -92,24 +86,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 3, instagram
 
 # ======================================================
-# 02 - X / Twitter (13 rules)
-# ======================================================
-2, fxtwitter.com
-2, periscope.tv
-2, pscp.tv
-2, t.co
-2, twimg.co
-2, twimg.com
-2, twimg.org
-2, twitpic.com
-2, twitter.com
-2, twitter.jp
-2, vine.co
-2, x.com
-3, twitter
-
-# ======================================================
-# 03 - Reddit (8 rules)
+# 02 - Reddit (8 rules)
 # ======================================================
 2, redd.it
 2, reddit.com
@@ -121,8 +98,9 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, reddituploads.com.cdn-cf.dropbox.com
 
 # ======================================================
-# 04 - Discord (20 rules)
+# 03 - Discord (21 rules)
 # ======================================================
+2, dis.gd
 2, discord-activities.com
 2, discord.co
 2, discord.com
@@ -145,20 +123,13 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, discordstatus.com
 
 # ======================================================
-# 05 - Telegram (4 rules)
+# 04 - VK / Social (2 rules)
 # ======================================================
-2, t.me
-2, telegram.me
-2, telesco.pe
-2, web.telegram.org
+2, userapi.com
+2, vkuserphoto.ru
 
 # ======================================================
-# 06 - Meta / Facebook (1 rules)
-# ======================================================
-2, facebook.com
-
-# ======================================================
-# 07 - Pixiv / Creator Communities (7 rules)
+# 05 - Pixiv / Creator Communities (7 rules)
 # ======================================================
 2, fanbox.cc
 2, mfcdn.jp
@@ -169,7 +140,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, pximg.net
 
 # ======================================================
-# 08 - Social / Forums / Communities (22 rules)
+# 06 - Social / Forums / Communities (22 rules)
 # ======================================================
 2, folo.is
 2, gab.com
@@ -195,23 +166,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, www.nodeseek.com
 
 # ======================================================
-# 09 - YouTube Music (1 rules)
-# ======================================================
-2, music.youtube.com
-
-# ======================================================
-# 10 - Netflix (7 rules)
-# ======================================================
-2, netflix.com
-2, netflix.net
-2, nflxext.com
-2, nflximg.com
-2, nflximg.net
-2, nflxso.net
-2, nflxvideo.net
-
-# ======================================================
-# 11 - Twitch / Live Streaming (6 rules)
+# 07 - Twitch / Live Streaming (6 rules)
 # ======================================================
 2, afreecatv.com
 2, id.twitch.tv
@@ -221,7 +176,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, www.twitch.tv
 
 # ======================================================
-# 12 - Music / Audio (6 rules)
+# 08 - Music / Audio (6 rules)
 # ======================================================
 2, bandcamp.com
 2, deezer.com
@@ -231,7 +186,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, soundcloud.com
 
 # ======================================================
-# 13 - Video / Film / Streaming (14 rules)
+# 09 - Video / Film / Streaming (14 rules)
 # ======================================================
 2, abematv.akamaized.net
 2, avple.tv
@@ -249,7 +204,60 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, www.bili-fun.com
 
 # ======================================================
-# 14 - IMDb (5 rules)
+# 10 - Disney (17 rules)
+# ======================================================
+2, bamgrid.com
+2, disney-plus.net
+2, disney.com
+2, disney.com.hk
+2, disney.com.tw
+2, disneyplus.bn5x.net
+2, disneystreaming.com
+2, dssott.com
+2, espn.com
+2, hotstar-cdn.net
+2, hotstar-labs.com
+2, hotstar.com
+2, hotstarext.com
+2, marvel.com
+2, nationalgeographic.com
+2, starott.com
+2, starplus.com
+
+# ======================================================
+# 11 - HBOHK (22 rules)
+# ======================================================
+2, hboasia.com
+2, hboasia1-i.akamaihd.net
+2, hboasia2-i.akamaihd.net
+2, hboasia3-i.akamaihd.net
+2, hboasia4-i.akamaihd.net
+2, hboasia5-i.akamaihd.net
+2, hboasialive.akamaized.net
+2, hbogo.co.th
+2, hbogo.com
+2, hbogo.eu
+2, hbogoasia.com
+2, hbogoasia.hk
+2, hbogoasia.id
+2, hbogoasia.ph
+2, hbogoasia.sg
+2, hbogoasia.tw
+2, hbogoprod-vod.akamaized.net
+2, now-ashare.com
+2, now-tv.com
+2, now.com.hk
+2, nowe.com
+2, nowe.hk
+
+# ======================================================
+# 12 - Bahamut (2 rules)
+# ======================================================
+2, bahamut.akamaized.net
+2, viblast.com
+
+# ======================================================
+# 13 - IMDb (5 rules)
 # ======================================================
 2, boxofficemojo.com
 2, imdb
@@ -258,19 +266,19 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, media-imdb.com
 
 # ======================================================
-# 15 - Imgur (2 rules)
+# 14 - Imgur (2 rules)
 # ======================================================
 2, imgur.com
 2, imgurinc.com
 
 # ======================================================
-# 16 - TMDB (2 rules)
+# 15 - TMDB (2 rules)
 # ======================================================
 2, themoviedb.org
 2, tmdb.org
 
 # ======================================================
-# 17 - Amazon Prime Video (16 rules)
+# 16 - Amazon Prime Video (16 rules)
 # ======================================================
 2, aiv-cdn.net
 2, aiv-delivery.net
@@ -290,7 +298,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 3, avoddashs
 
 # ======================================================
-# 18 - Amazon / Retail and Services (102 rules)
+# 17 - Amazon / Retail and Services (102 rules)
 # ======================================================
 2, a2z.com
 2, aboutamazon.cn
@@ -396,7 +404,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, zappos
 
 # ======================================================
-# 19 - Amazon / Kindle (19 rules)
+# 18 - Amazon / Kindle (19 rules)
 # ======================================================
 2, kindle
 2, kindle.cn
@@ -419,13 +427,12 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, kindleproject.com
 
 # ======================================================
-# 20 - Amazon / AWS (31 rules)
+# 19 - Amazon / AWS (30 rules)
 # ======================================================
 2, acmvalidations.com
 2, acmvalidationsaws.com
 2, amazonaws-china.com
 2, amazonaws.co.uk
-2, amazonaws.com
 2, amazonaws.tv
 2, amplifyapp.com
 2, amplifyframework.com
@@ -454,7 +461,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, thinkboxsoftware.com
 
 # ======================================================
-# 21 - Amazon / AWS - IPv4 (15 rules)
+# 20 - Amazon / AWS - IPv4 (15 rules)
 # ======================================================
 0, 13.32.0.0/15
 0, 13.35.0.0/17
@@ -473,7 +480,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 0, 54.93.0.0/16
 
 # ======================================================
-# 22 - Dropbox (60 rules)
+# 21 - Dropbox (69 rules)
 # ======================================================
 2, accounts.dropbox.com
 2, admin.dropbox.com
@@ -496,15 +503,23 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, content.dropboxapi.com
 2, d.dropbox.com
 2, dash.dropbox.com
+2, db.tt
 2, desktop.dropbox.com
 2, developers.dropbox.com
 2, dl-web.dropbox.com
 2, dl.dropboxusercontent.com
+2, dropbox-dns.com
 2, dropbox.com
 2, dropbox.tech
+2, dropbox.zendesk.com
 2, dropboxapi.com
 2, dropboxbusiness.com
+2, dropboxcaptcha.com
 2, dropboxforum.com
+2, dropboxforums.com
+2, dropboxinsiders.com
+2, dropboxmail.com
+2, dropboxpartners.com
 2, dropboxstatic.com
 2, dropboxstatic.net
 2, dropboxusercontent.com
@@ -512,6 +527,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, events.dropbox.com
 2, experience.dropbox.com
 2, forum.dropboxforum.com
+2, getdropbox.com
 2, hellosign.com
 2, help.dropbox.com
 2, helpx.dropbox.com
@@ -537,16 +553,13 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, www.dropbox.com
 
 # ======================================================
-# 23 - Google / Search and Account (5 rules)
+# 22 - File Sharing / Download (2 rules)
 # ======================================================
-2, accounts.google.com
-2, blogger.googleusercontent.com
-2, identitytoolkit.googleapis.com
-2, lens.google.com
-2, www.google.com
+2, gofile.io
+2, seedpool.org
 
 # ======================================================
-# 24 - Search / Portals / Short Links (15 rules)
+# 23 - Search / Portals / Short Links (15 rules)
 # ======================================================
 2, bing.com
 2, bit.ly
@@ -565,15 +578,19 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, yandex.ru
 
 # ======================================================
-# 25 - AI / Machine Learning (1 rules)
+# 24 - AI / Machine Learning (2 rules)
 # ======================================================
-2, huggingface.co
+2, browser-use.com
+2, packyapi.com
 
 # ======================================================
-# 26 - GitHub (23 rules)
+# 25 - GitHub (32 rules)
 # ======================================================
 2, api.github.com
-2, github-api.arkoselabs.com
+2, atom.io
+2, dependabot.com
+2, ghcr.io
+2, github-atom-io-herokuapp-com.freetls.fastly.net
 2, github.blog
 2, github.career
 2, github.com
@@ -590,22 +607,36 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, githubsupport.com
 2, githubuniverse.com
 2, githubusercontent.com
+2, myoctocat.com
+2, npm.community
+2, npmjs.com
+2, npmjs.org
 2, objects.githubusercontent.com
+2, opensource.guide
 2, raw.githubusercontent.com
 2, rawgithub.com
 2, release-assets.githubusercontent.com
+2, repo.new
 2, thegithubshop.com
 
 # ======================================================
-# 27 - Developer / Software / Rule Tools (13 rules)
+# 26 - Docker (2 rules)
+# ======================================================
+2, compose-spec.io
+2, dockerhub.com
+
+# ======================================================
+# 27 - Developer / Software / Rule Tools (15 rules)
 # ======================================================
 2, anywhere-converter.dler.io
 2, anywhere-hub.chikacya.indevs.in
+2, ctmdev.com
 2, docker.com
 2, docker.io
 2, ghidra-sre.org
 2, go5.dev
 2, jsdelivr.net
+2, pypi.org
 2, script.hub
 2, scripthub.vercel.app
 2, stackoverflow.com
@@ -815,10 +846,13 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, zorrovpn.com
 
 # ======================================================
-# 30 - Books / Comics / Reference (12 rules)
+# 30 - Books / Comics / Reference (16 rules)
 # ======================================================
+2, 8book.com
+2, jpxs123.com
 2, libgen.is
 2, mirrorbooks.com
+2, novel543.com
 2, ted.com
 2, wikibooks.org
 2, wikidata.org
@@ -828,6 +862,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, wikisource.org
 2, wiktionary.org
 2, z-lib.org
+2, z-library.bz
 2, z-library.se
 
 # ======================================================
@@ -1003,9 +1038,10 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, westpoint.edu
 
 # ======================================================
-# 34 - Other Applications (4 rules)
+# 34 - Other Applications (5 rules)
 # ======================================================
 2, api.iturrit.com
+2, logitechg.com
 2, mushroomtrack.com
 2, scrl-addtext.b-cdn.net
 2, scrl.com
@@ -1218,7 +1254,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, anilist.co
 
 # ======================================================
-# 45 - Adult / Related Services (1349 rules)
+# 45 - Adult / Related Services (1350 rules)
 # ======================================================
 2, 110xnxx.com
 2, 18-teen-porn.com
@@ -2256,6 +2292,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, shemalepornonly.com
 2, shemaleporntube.tv
 2, shit-porn.net
+2, simpcity.cr
 2, simply-hentai.com
 2, sissyporncrossdresser.com
 2, skyporn.online
@@ -2586,8 +2623,9 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, xchina.co
 
 # ======================================================
-# 47 - Custom - Unclassified (34 rules)
+# 47 - Custom - Unclassified (41 rules)
 # ======================================================
+2, 111666.best
 2, 2u7qzt7.com
 2, 47d1fc4.com
 2, adihsppe.cc
@@ -2599,6 +2637,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, fdu.vchllzwu.cc
 2, fwn9vj.com
 2, getav.net
+2, h2na6qa39.cc
 2, hgai12.com
 2, hlapp365.com
 2, huangguo.video
@@ -2607,6 +2646,7 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, insav.tv
 2, mayzaent.com
 2, mfpt8g.com
+2, mole.fit
 2, nilwzt.cn
 2, p24.airdfpchm.cc
 2, paquestudioyuanquntao.com
@@ -2614,17 +2654,21 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, pqhybuxo.cc
 2, pstatic.net
 2, qmq85ps.com
+2, rttknijb.cc
 2, s7n7ue8.com
+2, son.zhiaon.top
 2, summer-plus.net
 2, t556wzr.com
 2, thu.h2na6qa39.cc
 2, tp8.sugfew.cn
 2, upmf83.com
+2, vp1.me
+2, xn--mes358aby2apfg.site
 2, xtremestream.xyz
 2, yfamilys.com
 
 # ======================================================
-# 48 - General - Unclassified (3256 rules)
+# 48 - General - Unclassified (3255 rules)
 # ======================================================
 2, 000webhost.com
 2, 0rz.tw
@@ -5624,7 +5668,6 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, worldjournal.com
 2, wowgirls.com
 2, woyaolian.org
-2, wp.com
 2, wplace.live
 2, wpoforum.com
 2, write.as
@@ -5882,4 +5925,3 @@ icon-dark = iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAERl
 2, zvereff.com
 2, zyxel.com
 2, zzcloud.me
-
