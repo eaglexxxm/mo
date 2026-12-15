@@ -1,0 +1,14 @@
+#!name=Siri 大模型 · oixFlow 测试 2
+#!desc=仅测试 Siri 对话和本地设置面板；保留请求体读取，脚本超时统一 30 秒，不传插件参数。基于 Siri LLM v1.6.0，未真机验证。
+#!author=baby
+#!tag=AI
+#!system=ios
+#!homepage=https://github.com/githubdulong/Script/tree/master/BabyBackup/siri-llm
+#!icon=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/icons/siri-llm.png
+
+[Script]
+http-request ^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/responses(?:\?.*)?$ script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/siri-llm/dist/SiriLLM.request.js, requires-body=true, timeout=30, tag=Siri 对话
+http-request ^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$ script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/siri-llm/dist/SiriLLM.web.js, requires-body=true, timeout=30, tag=设置面板
+
+[MitM]
+hostname = prod-yabuli.qianwen.com, oauth2-open.qianwen.com
